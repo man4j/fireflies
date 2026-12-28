@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070710">
+  <title>Swarm — движение роя</title>
+  <link rel="icon" href="./swarm.svg">
+  <script type="module" crossorigin src="./assets/index-tJWFO-Fq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DZp0un_-.css">
+</head>
+<body>
+  <canvas aria-label="Трёхмерный рой частиц. Потяните, чтобы повернуть"></canvas>
+  <audio id="music" src="./assets/grand_project-unbreakable-339470-jxAgYw4p.mp3" preload="none" loop></audio>
+  <div id="intro">
+    <button id="start" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg>
+      Старт демки
+    </button>
+  </div>
+  <header class="fps-only" hidden>
+    <h1><img src="./swarm.svg" alt="" width="38" height="38">Swarm</h1>
+    <button id="bloom" aria-label="Bloom" aria-pressed="true" aria-keyshortcuts="B" title="Общее сияние Bloom (B)">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 3c.9 6.6 2.2 8.1 8 9-5.8.9-7.1 2.4-8 9-.9-6.6-2.2-8.1-8-9 5.8-.9 7.1-2.4 8-9Z"/>
+        <path d="M19 2v5m-2.5-2.5h5m-2 12.5v4m-2-2h4"/>
+      </svg>
+      <span>Bloom</span>
+    </button>
+    <div class="tools">
+      <span class="meter"><i></i><span id="fps">— FPS</span></span>
+      <button id="sound" aria-label="Музыка" aria-pressed="true" aria-keyshortcuts="M" title="Выключить музыку (M)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+          <path class="audible" d="M16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>
+        </svg>
+      </button>
+      <button id="settings" aria-controls="panel morph" aria-expanded="false" title="Настройки (H)">
+        <svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+      </button>
+      <button id="full" title="На весь экран (F)">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+      </button>
+    </div>
+  </header>
+  <section id="morph" aria-label="Сборка фигуры" hidden>
+    <select id="shape" aria-label="Фигура" autocomplete="off">
+      <option value="jellyfish">Медуза</option>
+      <option value="manta">Манта</option>
+      <option value="school">Стая рыб</option>
+      <option value="dolphins">Дельфины</option>
+      <option value="engine">Двигатель</option>
+      <option value="venom">Веном</option>
+      <option value="mega">Дракон</option>
+      <option value="blake">Комета</option>
+      <option value="watch" title="Механические часы с турбийоном">Часы</option>
+      <option value="jet" title="Реактивный двигатель">Турбина</option>
+      <option value="dna" title="Двойная спираль ДНК">ДНК</option>
+      <option value="fire">Костёр</option>
+    </select>
+    <button id="auto" aria-pressed="true" title="Автоматическая сборка, рассеивание и смена фигур">
+      <svg viewBox="0 0 24 24"><path d="M3 11V9a4 4 0 0 1 4-4h13m-4-4 4 4-4 4M21 13v2a4 4 0 0 1-4 4H4m4-4-4 4 4 4"/></svg>Авто
+    </button>
+    <label>Сборка<output for="assembly">0%</output><input id="assembly" type="range" min="0" max="100" value="0" aria-label="Сборка"></label>
+    <div id="modes" role="group" aria-label="Траектория частиц">
+      <button aria-pressed="false">Вихрь</button>
+      <button aria-pressed="false">Волна</button>
+      <button aria-pressed="true">Потоки</button>
+    </div>
+  </section>
+  <form id="panel" autocomplete="off" hidden>
+    <div class="playback">
+      <button type="button" id="play" title="Пауза (пробел)">
+        <svg viewBox="0 0 24 24"><path class="pause" d="M6 5h4v14H6zm8 0h4v14h-4z"/><path class="start" d="M7 4v16l13-8z"/></svg>
+      </button>
+      <button type="reset" title="Сбросить настройки и начать заново">
+        <svg viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1.4 7M4 4v6h6"/></svg>
+      </button>
+    </div>
+    <label>Частицы<output></output><input id="count" type="range" min="0" max="200" value="100" aria-label="Частицы"></label>
+    <label>Скорость<output></output><input id="speed" type="range" min="0.1" max="3" step="0.1" value="1" aria-label="Скорость"></label>
+    <label>Завихрения<output></output><input id="twist" type="range" value="30" aria-label="Завихрения"></label>
+    <label>Свечение<output></output><input id="glow" type="range" value="70" aria-label="Свечение"></label>
+  </form>
+  <small class="credit" id="blakeCredit" hidden><a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/blake-slim-walk-c4d-c076264ca7394357bf3f17837edd72c9">Blake Slim</a> · flaviomarialva · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · адаптация для роя</small>
+  <small class="credit" id="megaCredit" hidden><a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/mega-wyvern-f8caf90ad5da4017b0dddfe880cf37cc">Mega Wyvern · ArachnoBoy</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · адаптация для роя</small>
+  <small class="credit" id="venomCredit" hidden><a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/venom-marvel-rivals-b76ed38dafec4f84ac1f48d4a17243eb">Venom</a> · King_45 · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · адаптация для роя</small>
+  <p id="error" hidden>Не удалось запустить WebGL 2. Проверьте аппаратное ускорение в браузере.</p>
+</body>
+</html>
