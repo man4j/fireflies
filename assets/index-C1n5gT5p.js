@@ -6818,22 +6818,23 @@ void main() {
     if(moteMode==1) {
         float phase=tau*position.x;
         float z=position.z;
-        float drift=.78+.22*fract(51.34*z);
         float fade;
         if (school) {
-            // The near and far sides of the shoal swim in opposite directions.
-            // Counter-rotate on similar ellipses, slowing the outer lanes.
-            float radius=.88*width*sqrt(z);
-            float angle=phase-schoolSpeed*time*drift*min(1.,2.64*wideScale/max(radius,.01));
-            p=vec3(radius*sin(angle),(position.y-.5)*span.y*1.48,.42*radius*cos(angle));
-            fade=1.;
+            // The shoal turns in place while the surrounding plankton settles.
+            float fall=fract(position.y-time*(.007+.012*z));
+            p=vec3((position.x-.5)*span.x*1.52,(fall-.5)*span.y*1.48,(z-.54)*width);
+            p.x+=.28*sin(.38*time+1.4*p.y+phase)+.12*sin(.71*time+5.*p.z);
+            p.y+=.14*cos(.48*time+phase*3.+p.z);
+            p.z+=.28*sin(.33*time+phase);
+            fade=edgeFade(fall);
         } else {
+            float drift=.78+.22*fract(51.34*z);
             vec3 extent=vec3(span.x*1.52,span.y*1.48,width);
             vec3 cell=fract(position-drift*swimDistance(time)/extent);
             p=(cell-vec3(.5,.5,.54))*extent;
+            p+=vec3(.10*sin(.38*time+phase),.08*cos(.48*time+phase*3.),.14*sin(.33*time+phase));
             fade=edgeFade(cell.x)*edgeFade(cell.y)*edgeFade(cell.z);
         }
-        p+=vec3(.10*sin(.38*time+phase),.08*cos(.48*time+phase*3.),.14*sin(.33*time+phase));
         float glint=fract(z*283.7);
         float pulse=.68+.32*sin(time*(.52+.71*z)+position.y*72.);
         tint=mix(vec3(.11,.47,.94),vec3(.48,1.,.89),glint);
