@@ -1,0 +1,21 @@
+{
+  "name": "swarm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build --base=./",
+    "build:demo": "npm run build -- --mode demo",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@fontsource/manrope": "^6.0.0",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

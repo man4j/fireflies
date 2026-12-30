@@ -1,0 +1,159 @@
+@import '@fontsource/manrope/latin-700.css';
+@import '@fontsource/manrope/cyrillic-500.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+
+* { box-sizing: border-box }
+body {
+  margin: 0; background: #06060e; color: #f6f5ff; user-select: none;
+  font: 500 14px Manrope, sans-serif;
+}
+canvas {
+  display:block; width:100vw; height:100dvh; cursor: grab; touch-action: none;
+  background: radial-gradient(ellipse at 42% 51%, #100e22, transparent 65%);
+}
+canvas:active { cursor: grabbing }
+header, h1, .tools, .meter, .playback, form:not([hidden]) { display:flex; align-items:center }
+header {
+  position:fixed; top:0; width:100%; padding:28px 3%; justify-content:space-between;
+  pointer-events:none;
+}
+h1 { margin:0; gap:11px; font-size:26px; letter-spacing:-1px }
+.tools { gap:10px; pointer-events:auto }
+.meter, output { font:400 13px 'IBM Plex Mono',monospace }
+.meter { gap:10px; margin-right:14px; color:#dfddec }
+.fps-only h1, .fps-only #bloom, .fps-only button { display:none }
+.fps-only .tools { margin-left:auto; pointer-events:none }
+.fps-only .meter { margin:0; text-shadow:0 1px 4px #06060e }
+i { width:7px; height:7px; border-radius:50%; background:#63e8b3; box-shadow:0 0 11px #63e8b399 }
+button {
+  color: #e7e5f5; border: 1px solid #ffffff21; background:#15141fc9;
+  width:42px; height:42px; border-radius:50%; cursor:pointer;
+  display:grid; place-items:center; padding:0;
+}
+button:hover { background:#312e41 }
+button:active { transform:scale(.94) }
+#intro:not([hidden]) {
+  position:fixed; inset:0; display:grid; place-items:center;
+  background:radial-gradient(ellipse 180px 95px, #080619aa, transparent);
+}
+#start {
+  display:flex; align-items:center; gap:10px; width:auto; height:58px;
+  padding:0 30px 0 25px; border-radius:30px; border-color:#ede4ff;
+  font:500 18px Manrope,sans-serif; color:#1b1033;
+  background:linear-gradient(115deg,#ece6ff,#bfa1ff);
+  box-shadow:0 0 36px #a270ff55,0 6px 24px #0504138c;
+}
+#start svg { fill:currentColor }
+#start:hover { background:#eee6ff }
+#start:focus-visible { outline:2px solid white; outline-offset:5px }
+@media (max-aspect-ratio: 3/4) {
+  #intro:not([hidden]) { padding-top:40dvh; background:none }
+}
+#bloom {
+  pointer-events:auto; margin:0 auto 0 20px; padding:0 13px;
+  width:auto; height:36px; border-radius:18px; display:flex; gap:7px;
+  align-items:center; font:inherit;
+}
+#bloom svg { width:18px }
+#bloom[aria-pressed=true] svg { filter:drop-shadow(0 0 5px #caaaff) }
+#bloom[aria-pressed=true], #sound[aria-pressed=true] { color:#e2cfff; background:#b28afa2b; border-color:#c5abff42 }
+#sound[aria-pressed=true] .muted, #sound[aria-pressed=false] .audible { display:none }
+svg { width:20px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linejoin:round; stroke-linecap:round }
+form {
+  position:fixed; bottom: max(4%, 22px); left:50%; transform:translateX(-50%);
+  width:min(940px,94%); gap:clamp(16px,2.5vw,40px); padding:22px 30px 19px 24px;
+  background:linear-gradient(110deg,#1c1b2ace,#11111bde); backdrop-filter:blur(20px);
+  border:1px solid #ffffff21; border-radius:24px; box-shadow:0 12px 50px #0005;
+}
+.playback { gap:10px; padding-right:2vw; border-right:1px solid #ffffff20; margin-bottom:3px }
+.playback button { border:0; background:transparent }
+.playback button:hover { background:#ffffff13 }
+#play { background:#c5abff; color:#17112b; width:46px; height:46px }
+#play:hover { background:#decfff }
+#play svg { fill:currentColor; stroke-width:1.2 }
+.start,.paused .pause { display:none }
+.paused .start { display:block }
+label { flex:1; min-width:0; color:#e7e5f2 }
+output { float:right; color:#cab4ff; line-height:20px }
+input {
+  display:block; margin:9px 0 0; width:100%; height:18px; appearance:none; cursor:pointer;
+  background:linear-gradient(to right,#b899fa var(--fill),#ffffff24 var(--fill)) center/100% 3px no-repeat;
+}
+input::-webkit-slider-thumb { appearance:none; width:12px; height:12px; border-radius:50%; background:#e2d4ff }
+input::-moz-range-thumb { width:12px; height:12px; border:none; border-radius:50%; background:#e2d4ff }
+#error { position:fixed; top:40%; width:100%; text-align:center }
+@media(max-width:850px) {
+  form:not([hidden]) { display:grid; grid-template-columns: auto 1fr 1fr; gap:14px 5vw; padding:18px 22px }
+  .playback { grid-row:span 2; flex-direction:column; padding-right:4vw }
+}
+@media(max-width:530px) {
+  #bloom { margin-left:10px; padding:0; width:36px; justify-content:center }
+  #bloom span { display:none }
+  h1 { font-size:21px; gap:6px } img { width:30px }
+  header { padding:14px 4% }
+  .tools { gap:6px } .meter { margin-right:6px; gap:6px }
+  button { width:36px; height:36px }
+  form:not([hidden]) { font-size:12px; padding:14px; gap:12px 4vw }
+  output,.meter { font-size:11px }
+  #play { width:36px; height:36px }
+  input { margin-top:4px }
+}
+@media(max-width:385px) {
+  header:not(.fps-only) #bloom ~ .tools .meter { display:none }
+  output { display:block; float:none }
+}
+@media(max-height:500px) {
+  header { padding:6px 3% }
+  form:not([hidden]) { display:flex; padding:8px 14px; bottom:8px; gap:14px; font-size:11px }
+  .playback { flex-direction:row; gap:4px; padding-right:8px }
+  output { font-size:10px }
+  input { margin-top:2px }
+}
+[hidden] { display:none }
+
+#morph:not([hidden]) {
+  position:fixed; top:17px; left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; gap:20px; padding:10px 14px;
+  color:#e7e5f2; font-size:13px;
+  background:#12121ecc; border:1px solid #ffffff20; border-radius:20px;
+  backdrop-filter:blur(16px);
+}
+#morph label { flex:none; width:160px }
+#morph output { float:right; line-height:17px }
+#morph input { margin-top:3px }
+#morph button {
+  display:flex; width:auto; height:34px; padding:0 12px; border-radius:11px;
+  border-color:transparent; color:#c3bfd5; background:transparent;
+  font:inherit; align-items:center; justify-content:center; gap:7px;
+}
+#morph svg { width:16px }
+#morph button:hover { background:#ffffff0e }
+#morph button[aria-pressed=true] { color:#e2cfff; background:#b28afa2b }
+#morph #auto { border-color:#c5abff42 }
+#modes { display:flex; gap:2px; padding-left:14px; border-left:1px solid #ffffff20 }
+#shape {
+  font:inherit; color:inherit; color-scheme:dark; background:#201e30;
+  border:1px solid #c5abff42; padding:0 8px; height:34px; border-radius:11px; cursor:pointer;
+}
+.credit {
+  position:fixed; bottom:4px; left:50%; transform:translateX(-50%);
+  color:#aaa7bc; font:11px sans-serif; white-space:nowrap;
+}
+.credit a { color:inherit; text-underline-offset:2px }
+@media(max-width:1230px) { #morph:not([hidden]) { top:82px } }
+@media(max-width:675px) {
+  #morph:not([hidden]) {
+    width:min(94%,400px); gap:8px; padding:9px 12px;
+    flex-wrap:wrap; font-size:12px;
+  }
+  #morph label { flex:1 }
+  #modes { width:100%; padding:0; border:none }
+  #modes button { flex:1 }
+}
+@media(max-width:530px) { #morph:not([hidden]) { top:65px } }
+@media(max-height:500px) {
+  #morph:not([hidden]) { top:52px; padding:4px 10px; font-size:11px; gap:10px }
+  #morph button { height:26px }
+  form:not([hidden]) { bottom:20px }
+  #shape { height:26px }
+}
